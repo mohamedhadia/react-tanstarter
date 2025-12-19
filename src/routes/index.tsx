@@ -1,10 +1,6 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Suspense } from "react";
-import { SignOutButton } from "~/components/sign-out-button";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { Button } from "~/components/ui/button";
-import { authQueryOptions } from "~/lib/auth/queries";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -23,9 +19,23 @@ function HomePage() {
         </div>
       </div>
 
-      <Suspense fallback={<div className="py-6">Loading user...</div>}>
-        <UserAction />
-      </Suspense>
+      <div className="flex flex-col items-center gap-2">
+        <p>You can authenticate via the backend and we’ll use cookies for API calls.</p>
+        <div className="flex items-center gap-2">
+          <Button type="button" render={<Link to="/login" />} className="w-fit" size="lg">
+            Log in
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            render={<Link to="/dashboard" />}
+            className="w-fit"
+            size="lg"
+          >
+            Dashboard
+          </Button>
+        </div>
+      </div>
 
       <div className="flex flex-col items-center gap-2">
         <p className="text-foreground/80 max-sm:text-xs">
@@ -54,39 +64,6 @@ function HomePage() {
           <ThemeToggle />
         </div>
       </div>
-    </div>
-  );
-}
-
-function UserAction() {
-  const { data: user } = useSuspenseQuery(authQueryOptions());
-
-  return user ? (
-    <div className="flex flex-col items-center gap-2">
-      <p>Welcome back, {user.name}!</p>
-      <Button
-        type="button"
-        render={<Link to="/dashboard" />}
-        className="mb-2 w-fit"
-        size="lg"
-      >
-        Go to Dashboard
-      </Button>
-      <div className="text-center text-xs sm:text-sm">
-        Session user:
-        <pre className="max-w-screen overflow-x-auto px-2 text-start">
-          {JSON.stringify(user, null, 2)}
-        </pre>
-      </div>
-
-      <SignOutButton />
-    </div>
-  ) : (
-    <div className="flex flex-col items-center gap-2">
-      <p>You are not signed in.</p>
-      <Button type="button" render={<Link to="/login" />} className="w-fit" size="lg">
-        Log in
-      </Button>
     </div>
   );
 }

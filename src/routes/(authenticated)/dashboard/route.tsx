@@ -14,10 +14,7 @@ function DashboardLayout() {
           routes/(authenticated)/dashboard/route.tsx
         </pre>
         <div className="text-foreground/80 mb-4 flex flex-col items-center gap-2 text-sm">
-          This is a protected layout from the authenticated layout route:
-          <pre className="bg-card text-card-foreground rounded-md border p-1 text-xs">
-            routes/(authenticated)/route.tsx
-          </pre>
+          Dashboard area
         </div>
 
         <Button type="button" render={<Link to="/" />} className="w-fit" size="lg">
